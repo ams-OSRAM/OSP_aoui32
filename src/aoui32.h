@@ -23,7 +23,7 @@
 
 
 // Identifies lib version
-#define AOUI32_VERSION "0.5.0"
+#define AOUI32_VERSION "0.5.1"
 
 
 // Include the (headers of the) modules of this app

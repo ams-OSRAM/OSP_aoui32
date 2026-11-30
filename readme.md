@@ -67,19 +67,25 @@ This library contains three modules, see figure below (arrows indicate `#include
 
 ![Modules](extras/aoui32-modules.drawio.png)
 
-- **aoui32_but** (`aoui32_but.cpp` and `aoui32_but.h`) is a small module that implements 
-  functions to check for button (A, X, Y) _transitions_ ("went down").
+- **aoui32_but** ([`aoui32_but.cpp`](src/aoui32_but.cpp) and [`aoui32_but.h`](src/aoui32_but.h)) 
+  is a small module that implements functions to check for button (A, X, Y) _transitions_ ("went down").
 
-- **aoui32_led** (`aoui32_led.cpp` and `aoui32_led.h`) is a small module that implements 
-  functions to switch one or more signaling LEDs (the red and/or the green one) 
-  on or off (or toggle).
+- **aoui32_led** ([`aoui32_led.cpp`](src/aoui32_led.cpp) and [`aoui32_led.h`](src/aoui32_led.h)) 
+  is a small module that implements functions to switch one or more signaling LEDs 
+  (the red and/or the green one) on or off (or toggle).
 
-- **aoui32_oled** (`aoui32_oled.cpp` and `aoui32_oled.h`) is a small module that implements 
-  some wrapper functions on top of a library for an OLED display. The wrapper uses the 
-  [Tiny OLED library](https://github.com/maarten-pennings/toled/) (toled).
+- **aoui32_oled** ([`aoui32_oled.cpp`](src/aoui32_oled.cpp) and [`aoui32_oled.h`](src/aoui32_oled.h)) 
+  is a small module that implements some wrapper functions on top of a library for an OLED display. 
+  
+  The wrapper uses the [Tiny OLED library](https://github.com/maarten-pennings/toled/) (toled).
   The _aoui32_ library comes with a [copy](src/toled) of toled included, to ensure there
   are no versioning issues. The included library is a single module (c/h file),
   but it comes with 6 extra files, each implementing a font of some size.
+
+- **aoui32** ([`aoui32.cpp`](src/aoui32.cpp) and [`aoui32.h`](src/aoui32.h)) 
+  Each module has its own header file, but the library has an overarching header `aoui32.h`,
+  which includes the module headers. It is suggested that users just include the overarching 
+  header. The `aoui32.cpp` implements initialization of all modules.
 
 
 ## API
@@ -178,13 +184,18 @@ library.
 
 ## Version history _aoui32_
 
+- **2026 November 30, 0.5.1**
+  - Small fix in example `aou32_led.ino` (red off).
+  - Added `mono5` to "Module architecture" picture.
+  - Added links in "Module architecture" section.
+
 - **2026 April 29, 0.5.0**
   - Added `aoui32_oled_word()` to show one big word.
   - Init functions `aoui32_but_init()`, `aoui32_led_init()`, and `aoui32_oled_init()` now have explicit pin parameters (with OSP32 pins as default).
   - `aoui32_oled_state()` now has, in addition to the strings to be displayed in the OLED field, also explicit labels (tiny font in upperleft of OLED field). The label parameters have defaults to be backward compatible. Note that argument _names_ have changed, not their function.
   - API doc specifies which fonts are used.
   - Added link to examples.
-  - Switched to toled library 0.7.1 (chars appearance/width changed, dding `mono5`, bug solved in `fillrect`).
+  - Switched to toled library 0.7.1 (chars appearance/width changed, adding `mono5`, bug solved in `fillrect`).
   
 - **2025 May 25, 0.4.0**
   - Added formatted message to OLED `aoui32_oled_msgf()`.

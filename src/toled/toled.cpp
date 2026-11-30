@@ -389,7 +389,7 @@ void toled_cursor(int x, int y) {
 }
 
 
-// Hardwired access to font data (on separate files)
+// Hardwired access to font data (in separate files)
 void toled_mono5 (char ch, int * width, int * height, const uint8_t ** bmp );
 void toled_sans5 (char ch, int * width, int * height, const uint8_t ** bmp );
 void toled_sans8 (char ch, int * width, int * height, const uint8_t ** bmp );

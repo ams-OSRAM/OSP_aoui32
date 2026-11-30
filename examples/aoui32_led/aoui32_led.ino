@@ -1,6 +1,6 @@
 // aoui32_led.ino - demo of the signaling LEDs on the OSP32 board
 /*****************************************************************************
- * Copyright 2024 by ams OSRAM AG                                            *
+ * Copyright 2024-2026 by ams OSRAM AG                                       *
  * All rights are reserved.                                                  *
  *                                                                           *
  * IMPORTANT - PLEASE READ CAREFULLY BEFORE COPYING, INSTALLING OR USING     *
@@ -56,6 +56,7 @@ void setup() {
 
 void loop() {
   // green blinks (red off)
+  aoui32_led_off( AOUI32_LED_RED );
   for( int i=0; i<10; i++ ) {
     aoui32_led_on ( AOUI32_LED_GRN ); delay(250);
     aoui32_led_off( AOUI32_LED_GRN ); delay(250);
